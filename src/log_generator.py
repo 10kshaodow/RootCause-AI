@@ -11,14 +11,14 @@ def generate_logs():
         ("CRITICAL", "Worker process terminated")
     ]
 
-    Path("logs").mkdir(exist_ok=True)
+    Path("logs").mkdir(exist_ok=True) #creates a dir named 'logs', if it doesn't exist
     start = datetime.now()
 
     with open("logs/system.log", "w") as file:
         for index, (level, message) in enumerate(events):
             timestamp = start + timedelta(seconds=index * 2)
             file.write(
-                f"{timestamp.isoformat()} "
+                f"{timestamp.isoformat()} " # f-strings allows you to insert variables
                 f"[{level}] {message}\n"
             )
 
